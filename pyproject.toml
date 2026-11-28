@@ -11,6 +11,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pygments>=2.21.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
