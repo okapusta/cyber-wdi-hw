@@ -1,5 +1,8 @@
-from dataclasses import dataclass, field
 import csv
+from dataclasses import dataclass, field
+
+import numpy as np
+
 
 @dataclass
 class Ex1Reader:
@@ -14,5 +17,13 @@ class Ex1Reader:
         with open(self.location, newline="") as f:
             self.rows = list(csv.reader(f, delimiter=self.delimiter))
 
-    def as_dict(self):
-        pass
+    def as_dict(self) -> dict[str, np.ndarray]:
+        """
+            Splits the file into a coefficient matrix A (n×n) and constants b (n).
+            First line is n; each following row is n coefficients and the constant.
+        """
+        n = int(self.rows[0][0])
+        equations = np.array(
+            [[int(value) for value in row if value] for row in self.rows[1 : n + 1]]
+        )
+        return {"A": equations[:, :n], "b": equations[:, n]}
